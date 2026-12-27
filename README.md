@@ -5,15 +5,15 @@
   <p><a href="https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
 </div>
 
-有时候只是想听听刚写好的稿子顺不顺，没必要先打开终端、配一遍 Python 环境。这个小工具把 VoxCPM2、语音识别和对齐模型都装进了一个 Mac 应用。打开它，粘贴一段话，按 **⌘↩** 就能听。
+VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进来，按 **⌘↩**，就能听到它读出来。想用自己的声音，也可以直接录一段，或者导入以前录好的音频。
 
-如果你跟我一样，常常要生成好几遍才挑得出满意的一条，可以一次生成三个版本，边听边切换。**只保存喜欢的那一版**，剩下的随应用退出一起清掉，下载目录里不会多出一排 WAV。
+同一句话，换个停顿，听起来就不一样。可以一次生成三个版本，边听边切换，最后按 **⌘S** 留下最喜欢的那一条。其他版本只放在内存里，退出应用就会清除。
 
 ![VoxCPM2 主界面，左侧输入文字，右侧选择声线和合成设置](docs/main.png)
 
-## 先装起来
+## 下载安装
 
-适用于 **Apple 芯片的 Mac，macOS 14 或更高版本**。安装后约占 8.3 GiB，下载和安装时建议预留 18 GB。模型已经放在包里，所以下载有点大，装好后可以断网用。
+需要搭载 **Apple 芯片** 的 Mac，系统为 **macOS 14 或更高版本**。安装包里有三个模型和完整的运行环境，下载约 6.8 GB，安装时建议预留 18 GB。装好后可以离线使用。
 
 1. 到 [Releases](https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest)，展开 **Assets**，把下面 **4 个文件** 下载到同一个文件夹。保留原文件名，不用解压或手动拼接。
 
@@ -33,7 +33,7 @@
 
 ## 换成自己的声音
 
-点右上角的「学习声音」。第一次可以在安静的房间里读两三段试读文案，每段十几秒就够了。也可以直接拖出以前录好的素材，通过「导入录音」一次选中多个文件。长录音会在声音较轻的位置自动切段。
+点右上角的「学习声音」。第一次可以在安静的房间里读两三段试读文案，每段十几秒就够了。有现成的录音，就点「导入录音」，可以一次选多个文件。长录音会在声音较轻的位置自动切段。
 
 ![录音打分、首选片段与原文校对](docs/voice.png)
 
@@ -47,7 +47,7 @@
 
 前两种模式用录音作为参考。深度学习会冻结基础模型，只训练扩散解码器的一部分参数。想听听训练有没有帮上忙，可以拿一句没读过的话，分别把 LoRA 强度设为 0 和 1 试一试。录音质量、口音和语气都会影响结果，训练轮数并非越多越好。
 
-## 试听、保存，再下次用
+## 试听和保存
 
 ![播放器里的数字按钮可切换同一次合成的多个版本](docs/compare.png)
 
@@ -55,19 +55,21 @@
 - **保存音频**：按 **⌘S** 导出当前版本的 48 kHz 单声道 WAV。没保存的音频只在内存里，退出后无法找回。
 - **保存声线**：勾选「保存声线档案」才能下次直接使用。档案保存在 `~/Library/Application Support/local.voxcpm2.studio/Voices/`，包含可反映原声的特征、首选原文和可选的 LoRA 权重。请只使用本人或已获授权的声音。
 
-## 想改代码？
+## 从源码构建
 
-界面用 SwiftUI 写，推理和训练交给本地 Python 子进程。二者通过管道传递数据。`src/Learn.swift` 是学习窗口，`src/render.py` 负责合成，`src/processing.py` 负责转录和对齐，`src/adapter.py` 是个人 LoRA 的实现。
+界面用 SwiftUI 编写，语音合成和训练在本机的 Python 子进程里运行。`src/Learn.swift` 是学习窗口，`src/render.py` 负责合成，`src/processing.py` 负责转录和对齐，`src/adapter.py` 是个人 LoRA 的实现。
 
 先安装 Xcode Command Line Tools 和上面的正式版。仓库不存放大模型和 Python 运行时，构建脚本从已安装的应用复制它们，按清单核对 SHA-256；缺失的模型文件从 ModelScope 补齐。正式版不在默认位置时，用 `VOX_APP` 指向它。
 
 ```bash
 git clone https://github.com/pchan-ame/VoxCPM-Launcher.git
 cd VoxCPM-Launcher
-python3 build.py --test    # 使用内置合成样音测试，使用独立的应用标识
+python3 build.py --test    # 用内置样音测试，不读写个人声线库
 python3 build.py           # 生成当前目录下的 VoxCPM2.app
 python3 scripts/package.py         # 可选：在新建的 dist 目录生成分卷和校验文件
 ```
+
+想单独检查语音合成或训练流程，可以在项目根目录运行 `python3 tests/voice.py VoxCPM2.app` 或 `python3 tests/training.py asr train`。
 
 ## 致谢
 
