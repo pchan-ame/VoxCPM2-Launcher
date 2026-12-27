@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory(dir=root,prefix='.pack-') as temp:
     for name in ['Apache-2.0.txt','NOTICES.md']:shutil.copyfile(root/'licenses'/name,folder/name)
     dmg=Path(temp)/'full.dmg'
     run('hdiutil','create','-quiet','-fs','HFS+','-volname','VoxCPM Launcher','-srcfolder',folder,'-format','ULFO',dmg)
-    run('hdiutil','segment','-quiet','-o',out/'VoxCPM-Launcher-arm64.dmg','-segmentSize','1800m',dmg)
+    run('hdiutil','segment','-quiet','-o',out/'VoxCPM2-Launcher-arm64.dmg','-segmentSize','1800m',dmg)
 files=sorted(out.glob('*.dmg*'))
 assert files and all(0<f.stat().st_size<2**31 for f in files)
 with (out/'SHA256SUMS.txt').open('w') as hashes:

@@ -1,6 +1,6 @@
 # 第三方模型与软件
 
-VoxCPM-Launcher 是独立的 macOS 图形界面，与下列模型和工具的作者没有官方隶属关系。
+VoxCPM2-Launcher 是独立的 macOS 图形界面，与下列模型和工具的作者没有官方隶属关系。
 
 安装镜像包含以下由 mlx-community 转换的 BF16 模型，均采用 Apache License 2.0（见同目录 Apache-2.0.txt）。本项目按清单原样分发转换后的权重，保留各模型的 README；个人 LoRA 仅在本机按需训练和加载。
 

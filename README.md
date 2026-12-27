@@ -1,11 +1,11 @@
 <div align="center">
   <img src="docs/images/icon.png" width="96" alt="VoxCPM Launcher">
-  <h1>VoxCPM-Launcher</h1>
+  <h1>VoxCPM2-Launcher</h1>
   <p>在 Mac 上用自己的声音读一段文字。</p>
-  <p><a href="https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
+  <p><a href="https://github.com/pchan-ame/VoxCPM2-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
 </div>
 
-VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进来，按 **⌘↩**，就能听到它读出来。想用自己的声音，也可以直接录一段，或者导入以前录好的音频。
+VoxCPM2-Launcher 是一款在 Mac 上离线运行的语音合成工具。把稿子粘进来，按 **⌘↩**，就能听到它读出来。想用自己的声音，也可以直接录一段，或者导入以前录好的音频。
 
 同一句话，换个停顿，听起来就不一样。可以一次生成三个版本，边听边切换，最后按 **⌘S** 留下最喜欢的那一条。其他版本只放在内存里，退出应用就会清除。
 
@@ -15,20 +15,20 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 
 需要搭载 **Apple 芯片** 的 Mac，系统为 **macOS 14 或更高版本**。安装包里有三个模型和完整的运行环境，下载约 6.8 GB，安装时建议预留 18 GB。装好后可以离线使用。
 
-**四个文件都要下载。** 点下面的链接分别下载，或者去 [Releases](https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest) 一次查看所有文件。
+**四个文件都要下载。** 点下面的链接分别下载，或者去 [Releases](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/latest) 一次查看所有文件。
 
 | 下载 | 大小 |
 | --- | ---: |
-| [主镜像 · VoxCPM-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.dmg) | 1.89 GB |
-| [分卷 002](https://github.com/pchan-ame/VoxCPM-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.002.dmgpart) | 1.89 GB |
-| [分卷 003](https://github.com/pchan-ame/VoxCPM-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.003.dmgpart) | 1.89 GB |
-| [分卷 004](https://github.com/pchan-ame/VoxCPM-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.004.dmgpart) | 1.11 GB |
+| [主镜像 · VoxCPM-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.dmg) | 1.89 GB |
+| [分卷 002](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.002.dmgpart) | 1.89 GB |
+| [分卷 003](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.003.dmgpart) | 1.89 GB |
+| [分卷 004](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.004.dmgpart) | 1.11 GB |
 
 1. 把四个文件放进同一个文件夹，保留原名，不用解压或手动拼接。
 2. 双击 **VoxCPM-Launcher-arm64.dmg**，把 **VoxCPM2** 拖进 **Applications**。
 3. 从「应用程序」打开 VoxCPM2。点「填入示例」，再按「生成语音」，就能听到第一段朗读。语言自动识别，不用手动切换。
 
-> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM-Launcher/releases/download/v2.0.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
+> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
 >
 > 应用使用本地签名，未经 Apple 公证。如果 macOS 提示无法验证开发者，请先核对下载来源和校验值，再前往「系统设置 → 隐私与安全性」查看该应用的打开选项。
 
@@ -63,8 +63,8 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 先安装 Xcode Command Line Tools 和上面的正式版。仓库不存放大模型和 Python 运行时，构建脚本从已安装的应用复制它们，按清单核对 SHA-256；缺失的模型文件从 ModelScope 补齐。正式版不在默认位置时，用 `VOX_APP` 指向它。
 
 ```bash
-git clone https://github.com/pchan-ame/VoxCPM-Launcher.git
-cd VoxCPM-Launcher
+git clone https://github.com/pchan-ame/VoxCPM2-Launcher.git
+cd VoxCPM2-Launcher
 python3 build.py --test    # 用内置样音测试，不读写个人声线库
 python3 build.py           # 生成当前目录下的 VoxCPM2.app
 python3 scripts/package.py         # 可选：在新建的 dist 目录生成分卷和校验文件
