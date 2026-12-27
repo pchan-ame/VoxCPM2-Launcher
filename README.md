@@ -66,9 +66,9 @@ git clone https://github.com/pchan-ame/VoxCPM-Launcher.git
 cd VoxCPM-Launcher
 python3 build.py --test    # 使用内置合成样音测试，使用独立的应用标识
 python3 build.py           # 生成当前目录下的 VoxCPM2.app
-python3 package.py         # 可选：在新建的 dist 目录生成分卷和校验文件
+python3 scripts/package.py         # 可选：在新建的 dist 目录生成分卷和校验文件
 ```
 
 ## 致谢
 
-感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。这是一个独立的 Mac 客户端，模型和运行组件的来源见[第三方说明](NOTICES.md)。
+感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。这是一个独立的 Mac 客户端，模型和运行组件的来源见[第三方说明](licenses/NOTICES.md)。

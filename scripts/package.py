@@ -1,7 +1,7 @@
 """Create a signed-app drag-install image and native macOS release segments."""
 from pathlib import Path
 import os, tempfile, subprocess as sp, hashlib, shutil
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[1]
 app=root/'VoxCPM2.app'
 out=root/'dist'
 def run(*args):sp.run(args,check=True)
@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(dir=root,prefix='.pack-') as temp:
     folder=Path(temp)/'image';folder.mkdir()
     run('cp','-cR',app,folder/app.name)
     os.symlink('/Applications',folder/'Applications')
-    for name in ['Apache-2.0.txt','NOTICES.md']:shutil.copyfile(root/name,folder/name)
+    for name in ['Apache-2.0.txt','NOTICES.md']:shutil.copyfile(root/'licenses'/name,folder/name)
     dmg=Path(temp)/'full.dmg'
     run('hdiutil','create','-quiet','-fs','HFS+','-volname','VoxCPM Launcher','-srcfolder',folder,'-format','ULFO',dmg)
     run('hdiutil','segment','-quiet','-o',out/'VoxCPM-Launcher-arm64.dmg','-segmentSize','1800m',dmg)
