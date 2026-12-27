@@ -2,7 +2,7 @@
   <img src="docs/icon.png" width="96" alt="VoxCPM Launcher">
   <h1>VoxCPM-Launcher</h1>
   <p>在 Mac 上用自己的声音读一段文字。</p>
-  <p><a href="https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="Sample.wav">听听示例</a></p>
+  <p><a href="https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
 </div>
 
 有时候只是想听听刚写好的稿子顺不顺，没必要先打开终端、配一遍 Python 环境。这个小工具把 VoxCPM2、语音识别和对齐模型都装进了一个 Mac 应用。打开它，粘贴一段话，按 **⌘↩** 就能听。

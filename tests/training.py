@@ -3,7 +3,7 @@ from pathlib import Path
 res=Path('VoxCPM2.app/Contents/Resources')
 def run(**job):
     return sp.check_output([res/'runtime/bin/python','-IBu',res/'render.py'],input=json.dumps(job).encode())
-with wave.open('Sample.wav') as w:
+with wave.open('assets/sample.wav') as w:
     data=array.array('h',w.readframes(w.getnframes()))
     pcm=array.array('f',(x/32768 for x in data))
     def clip(x):return dict(pcm=base64.b64encode(x).decode(),rate=w.getframerate())

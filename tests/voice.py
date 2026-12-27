@@ -3,7 +3,7 @@ from pathlib import Path
 res=Path(sys.argv[1])/'Contents/Resources'
 def run(job):
     return sp.check_output([res/'runtime/bin/python','-IBu',res/'render.py'],input=json.dumps(job).encode())
-with wave.open('Sample.wav') as w:
+with wave.open('assets/sample.wav') as w:
     data=array.array('h',w.readframes(w.getnframes()))
     pcm=array.array('f',(x/32768 for x in data))
     features=run(dict(pcm=base64.b64encode(pcm).decode(),rate=w.getframerate()))

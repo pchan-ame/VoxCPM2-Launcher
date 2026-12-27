@@ -16,9 +16,9 @@ for model in ('VoxCPM2-bf16','Qwen3-ASR-0.6B-bf16','Qwen3-ForcedAligner-0.6B-bf1
     if not (res/model).exists() and (resources/model).is_dir():run('cp','-R',resources/model,res/model)
     run(sys.executable,'scripts/fetch.py',model)
 if not (res/'Icon.icns').exists():
-    run('swift','Icon.swift');run('iconutil','-c','icns','Icon.iconset','-o',res/'Icon.icns')
+    run('swift','scripts/icon.swift');run('iconutil','-c','icns','Icon.iconset','-o',res/'Icon.icns')
 for f in (base/'src').glob('*.py'):shutil.copyfile(f,res/f.name)
-shutil.copyfile(base/'Sample.wav',res/'Sample.wav')
+shutil.copyfile(base/'assets/sample.wav',res/'Sample.wav')
 debug='--test' in sys.argv or '--preview' in sys.argv
 with (contents/'Info.plist').open('wb') as file:
     plistlib.dump(dict(CFBundleName='VoxCPM2',CFBundleDisplayName='VoxCPM2',CFBundleExecutable=exe.name,

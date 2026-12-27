@@ -5,7 +5,7 @@
 *.part
 *.voice
 *.wav
-!Sample.wav
+!assets/sample.wav
 *.npz
 *.safetensors
 __pycache__/
@@ -14,4 +14,6 @@ __pycache__/
 dist/
 Icon.iconset/
 /*.png
+.venv/
+*.log
 .env*
