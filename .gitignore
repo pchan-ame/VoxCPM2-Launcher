@@ -1,0 +1,17 @@
+.DS_Store
+*.app/
+*.app.backup/
+*.dmg*
+*.part
+*.voice
+*.wav
+!Sample.wav
+*.npz
+*.safetensors
+__pycache__/
+*.pyc
+.pack-*/
+dist/
+Icon.iconset/
+/*.png
+.env*

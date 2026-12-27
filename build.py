@@ -1,0 +1,32 @@
+from pathlib import Path
+import subprocess as sp,sys,plistlib,shutil,os
+base=Path(__file__).resolve().parent
+app=base/'VoxCPM2.app'
+contents=app/'Contents';res=contents/'Resources';res.mkdir(parents=True,exist_ok=True)
+exe=contents/'MacOS/VoxStudio';exe.parent.mkdir(parents=True,exist_ok=True)
+def run(*args):sp.run(args,check=True,cwd=base)
+# Reuse the self-contained runtime from a release, not a system Python venv.
+seed=Path(os.environ.get('VOX_APP','/Applications/VoxCPM2.app')).resolve()
+if seed==app.resolve():raise SystemExit('请把 VOX_APP 指向构建目录之外的正式版')
+resources=seed/'Contents/Resources'
+if not (res/'runtime').exists():
+    if not (resources/'runtime/bin/python').is_file():raise SystemExit('需要正式版运行时，请先安装 Release 或设置 VOX_APP')
+    run('cp','-R',resources/'runtime',res/'runtime')
+for model in ('VoxCPM2-bf16','Qwen3-ASR-0.6B-bf16','Qwen3-ForcedAligner-0.6B-bf16'):
+    if not (res/model).exists() and (resources/model).is_dir():run('cp','-R',resources/model,res/model)
+    run(sys.executable,'fetch.py',model)
+if not (res/'Icon.icns').exists():
+    run('swift','Icon.swift');run('iconutil','-c','icns','Icon.iconset','-o',res/'Icon.icns')
+for f in (base/'src').glob('*.py'):shutil.copyfile(f,res/f.name)
+shutil.copyfile(base/'Sample.wav',res/'Sample.wav')
+debug='--test' in sys.argv or '--preview' in sys.argv
+with (contents/'Info.plist').open('wb') as file:
+    plistlib.dump(dict(CFBundleName='VoxCPM2',CFBundleDisplayName='VoxCPM2',CFBundleExecutable=exe.name,
+        CFBundleIdentifier='local.voxcpm2.studio'+('.test' if debug else ''),CFBundleShortVersionString='2.0',CFBundleVersion='2',CFBundlePackageType='APPL',
+        CFBundleIconFile='Icon.icns',NSHighResolutionCapable=True,NSPrincipalClass='NSApplication',
+        NSMicrophoneUsageDescription='录制你的声音，用于在本机学习声线和合成语音。',
+        CFBundleDevelopmentRegion='zh_CN',CFBundleLocalizations=['zh-Hans'],LSMinimumSystemVersion='14.0'),file)
+flags=['-D','DEBUG'] if debug else ['-O']
+run('swiftc','-target','arm64-apple-macos14.0',*flags,*(base/'src').glob('*.swift'),'-o',exe)
+run('codesign','--force','-s','-',app)
+if debug:run(exe,sys.argv[1])
