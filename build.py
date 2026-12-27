@@ -27,6 +27,6 @@ with (contents/'Info.plist').open('wb') as file:
         NSMicrophoneUsageDescription='录制你的声音，用于在本机学习声线和合成语音。',
         CFBundleDevelopmentRegion='zh_CN',CFBundleLocalizations=['zh-Hans'],LSMinimumSystemVersion='14.0'),file)
 flags=['-D','DEBUG'] if debug else ['-O']
-run('swiftc','-target','arm64-apple-macos14.0',*flags,*(base/'src').glob('*.swift'),'-o',exe)
+run('swiftc','-target','arm64-apple-macos14.0',*flags,*(base/'src/macOS').glob('*.swift'),'-o',exe)
 run('codesign','--force','-s','-',app)
 if debug:run(exe,sys.argv[1])

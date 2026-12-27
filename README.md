@@ -57,7 +57,7 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 
 ## 从源码构建
 
-界面用 SwiftUI 编写，语音合成和训练在本机的 Python 子进程里运行。`src/Learn.swift` 是学习窗口，`src/render.py` 负责合成，`src/processing.py` 负责转录和对齐，`src/adapter.py` 是个人 LoRA 的实现。
+界面用 SwiftUI 编写，语音合成和训练在本机的 Python 子进程里运行。`src/macOS/Learn.swift` 是学习窗口，`src/render.py` 负责合成，`src/processing.py` 负责转录和对齐，`src/adapter.py` 是个人 LoRA 的实现。
 
 先安装 Xcode Command Line Tools 和上面的正式版。仓库不存放大模型和 Python 运行时，构建脚本从已安装的应用复制它们，按清单核对 SHA-256；缺失的模型文件从 ModelScope 补齐。正式版不在默认位置时，用 `VOX_APP` 指向它。
 
