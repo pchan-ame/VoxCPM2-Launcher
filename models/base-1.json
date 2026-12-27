@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "shared": [
+    "runtime",
+    "VoxCPM2-bf16",
+    "Qwen3-ASR-0.6B-bf16",
+    "Qwen3-ForcedAligner-0.6B-bf16"
+  ],
+  "sha256": "e5452d954906323a1471092a1cfb1f9f5ee17ec98e310562d0188a8ebc193474"
+}
