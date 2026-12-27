@@ -42,6 +42,7 @@ func check(_ studio:Studio) {
         }
         return
     }
+    // Export tests use a temporary folder, never the user’s Music folder.
     let destination=fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     studio.text=sampleText
     studio.folder=destination

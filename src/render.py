@@ -1,4 +1,4 @@
-"""Offline VoxCPM2 worker. stdin: one JSON job. stdout: latent array or WAV."""
+"""Offline VoxCPM2 worker. stdin: one JSON job. stdout: analysis/profile JSON, framed WAV variants, or legacy raw audio data."""
 import base64, io, json, math, os, re, sys, wave
 from pathlib import Path
 os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_HUB_DISABLE_TELEMETRY='1', TOKENIZERS_PARALLELISM='false')
