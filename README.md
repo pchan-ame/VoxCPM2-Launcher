@@ -72,6 +72,10 @@ python3 scripts/package.py         # 可选：在新建的 dist 目录生成分�
 
 想单独检查语音合成或训练流程，可以在项目根目录运行 `python3 tests/voice.py VoxCPM2.app` 或 `python3 tests/training.py asr train`。
 
+## 开源协议
+
+VoxCPM2-Launcher 的原创代码采用 [Apache License 2.0](LICENSE)（包括 v1.0.0）。安装包里的模型和运行组件各自遵循上游许可，详见[第三方说明](licenses/NOTICES.md)。
+
 ## 致谢
 
-感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。这是一个独立的 Mac 客户端，模型和运行组件的来源见[第三方说明](licenses/NOTICES.md)。
+感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。

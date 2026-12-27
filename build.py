@@ -19,6 +19,8 @@ if not (res/'Icon.icns').exists():
     run('swift','scripts/icon.swift');run('iconutil','-c','icns','Icon.iconset','-o',res/'Icon.icns')
 for f in (base/'src/audio').glob('*.py'):shutil.copyfile(f,res/f.name)
 shutil.copyfile(base/'assets/sample.wav',res/'Sample.wav')
+shutil.copyfile(base/'LICENSE',res/'LICENSE')
+shutil.copyfile(base/'licenses'/'NOTICES.md',res/'NOTICES.md')
 debug='--test' in sys.argv or '--preview' in sys.argv
 with (contents/'Info.plist').open('wb') as file:
     plistlib.dump(dict(CFBundleName='VoxCPM2',CFBundleDisplayName='VoxCPM2',CFBundleExecutable=exe.name,
