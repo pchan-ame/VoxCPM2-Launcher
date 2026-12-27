@@ -19,16 +19,16 @@ VoxCPM2-Launcher 是一款在 Mac 上离线运行的语音合成工具。把稿�
 
 | 下载 | 大小 |
 | --- | ---: |
-| [主镜像 · VoxCPM-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.dmg) | 1.89 GB |
-| [分卷 002](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.002.dmgpart) | 1.89 GB |
-| [分卷 003](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.003.dmgpart) | 1.89 GB |
-| [分卷 004](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/VoxCPM-Launcher-arm64.004.dmgpart) | 1.11 GB |
+| [主镜像 · VoxCPM-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.dmg) | 1.89 GB |
+| [分卷 002](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.002.dmgpart) | 1.89 GB |
+| [分卷 003](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.003.dmgpart) | 1.89 GB |
+| [分卷 004](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.004.dmgpart) | 1.11 GB |
 
 1. 把四个文件放进同一个文件夹，保留原名，不用解压或手动拼接。
 2. 双击 **VoxCPM-Launcher-arm64.dmg**，把 **VoxCPM2** 拖进 **Applications**。
 3. 从「应用程序」打开 VoxCPM2。点「填入示例」，再按「生成语音」，就能听到第一段朗读。语言自动识别，不用手动切换。
 
-> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v2.0.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
+> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
 >
 > 应用使用本地签名，未经 Apple 公证。如果 macOS 提示无法验证开发者，请先核对下载来源和校验值，再前往「系统设置 → 隐私与安全性」查看该应用的打开选项。
 
