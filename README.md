@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" width="96" alt="VoxCPM Launcher">
+  <img src="docs/images/icon.png" width="96" alt="VoxCPM Launcher">
   <h1>VoxCPM-Launcher</h1>
   <p>在 Mac 上用自己的声音读一段文字。</p>
   <p><a href="https://github.com/pchan-ame/VoxCPM-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
@@ -9,7 +9,7 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 
 同一句话，换个停顿，听起来就不一样。可以一次生成三个版本，边听边切换，最后按 **⌘S** 留下最喜欢的那一条。其他版本只放在内存里，退出应用就会清除。
 
-![VoxCPM2 主界面，左侧输入文字，右侧选择声线和合成设置](docs/main.png)
+![VoxCPM2 主界面，左侧输入文字，右侧选择声线和合成设置](docs/images/main.png)
 
 ## 下载安装
 
@@ -35,7 +35,7 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 
 点右上角的「学习声音」。第一次可以在安静的房间里读两三段试读文案，每段十几秒就够了。有现成的录音，就点「导入录音」，可以一次选多个文件。长录音会在声音较轻的位置自动切段。
 
-![录音打分、首选片段与原文校对](docs/voice.png)
+![录音打分、首选片段与原文校对](docs/images/voice.png)
 
 点「转录并对齐」，听一遍，尤其留意人名和数字。哪里没听清，点对应的字就能从那里重听。选一段**最像你平时说话**的录音作为首选，给声线起个名字，然后点「学习并使用」。
 
@@ -49,7 +49,7 @@ VoxCPM-Launcher 是一个给 Mac 用的 VoxCPM2 图形界面。把稿子粘进�
 
 ## 试听和保存
 
-![播放器里的数字按钮可切换同一次合成的多个版本](docs/compare.png)
+![播放器里的数字按钮可切换同一次合成的多个版本](docs/images/compare.png)
 
 - **换个读法**：在「质量与版本」里调步数、CFG 和版本数。先试标准档；如果语气不合适，再加一句「放慢一点，像在讲故事」。
 - **保存音频**：按 **⌘S** 导出当前版本的 48 kHz 单声道 WAV。没保存的音频只在内存里，退出后无法找回。
