@@ -4,8 +4,8 @@ struct Content:View {
     @ObservedObject var s:Studio
     @State private var quality=false
     @State private var history=false
-    let presets = SpeechQuality.presets
-    var preset:String {presets.first {$0.steps==s.steps && abs($0.cfg-s.cfg)<0.01}?.name ?? "自定义"}
+    let presets=[("快速",7,2.0),("标准",10,2.0),("高质量",20,2.0),("极致",30,2.0),("长文本",15,1.6)]
+    var preset:String {presets.first {$0.1==s.steps && abs($0.2-s.cfg)<0.01}?.0 ?? "自定义"}
     @State private var logs=false
     @State private var showingVoices=false
     @State private var deleting:Voice?
@@ -116,8 +116,8 @@ struct Content:View {
             HStack(spacing:5) {
                 ForEach(presets.indices,id:\.self) { i in
                     let p=presets[i]
-                    Button {s.steps=p.steps;s.cfg=p.cfg} label:{
-                        Text(p.name).font(.system(size:12,weight:.medium)).padding(.horizontal,9).frame(height:28).foregroundStyle(preset==p.name ? .white:ink).background(preset==p.name ? accent:muted.opacity(0.08),in:RoundedRectangle(cornerRadius:7))
+                    Button {s.steps=p.1;s.cfg=p.2} label:{
+                        Text(p.0).font(.system(size:12,weight:.medium)).padding(.horizontal,9).frame(height:28).foregroundStyle(preset==p.0 ? .white:ink).background(preset==p.0 ? accent:muted.opacity(0.08),in:RoundedRectangle(cornerRadius:7))
                     }
                 }
             }

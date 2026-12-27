@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/icon.png" width="96" alt="VoxCPM2-Launcher">
+  <img src="docs/images/icon.png" width="96" alt="VoxCPM Launcher">
   <h1>VoxCPM2-Launcher</h1>
   <p>在 Mac 上用自己的声音读一段文字。</p>
   <p><a href="https://github.com/pchan-ame/VoxCPM2-Launcher/releases/latest">下载 Mac 版</a> · <a href="docs/guide.md">使用手册</a> · <a href="assets/sample.wav">听听示例</a></p>
@@ -19,16 +19,16 @@ VoxCPM2-Launcher 是一款在 Mac 上离线运行的语音合成工具。把稿�
 
 | 下载 | 大小 |
 | --- | ---: |
-| [主镜像 · VoxCPM2-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.1.0/VoxCPM2-Launcher-arm64.dmg) | 1.89 GB |
-| [分卷 002](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.1.0/VoxCPM2-Launcher-arm64.002.dmgpart) | 1.89 GB |
-| [分卷 003](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.1.0/VoxCPM2-Launcher-arm64.003.dmgpart) | 1.89 GB |
-| [分卷 004](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.1.0/VoxCPM2-Launcher-arm64.004.dmgpart) | 1.11 GB |
+| [主镜像 · VoxCPM-Launcher-arm64.dmg](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.dmg) | 1.89 GB |
+| [分卷 002](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.002.dmgpart) | 1.89 GB |
+| [分卷 003](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.003.dmgpart) | 1.89 GB |
+| [分卷 004](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/VoxCPM-Launcher-arm64.004.dmgpart) | 1.11 GB |
 
 1. 把四个文件放进同一个文件夹，保留原名，不用解压或手动拼接。
-2. 双击 **VoxCPM2-Launcher-arm64.dmg**，把 **VoxCPM2** 拖进 **Applications**。
+2. 双击 **VoxCPM-Launcher-arm64.dmg**，把 **VoxCPM2** 拖进 **Applications**。
 3. 从「应用程序」打开 VoxCPM2。点「填入示例」，再按「生成语音」，就能听到第一段朗读。语言自动识别，不用手动切换。
 
-> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.1.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
+> 打不开镜像？先检查四个文件是否下齐，有没有被浏览器加上 `(1)`。也可以把 [SHA256SUMS.txt](https://github.com/pchan-ame/VoxCPM2-Launcher/releases/download/v1.0.0/SHA256SUMS.txt) 放在同一目录，在该目录的终端运行 `shasum -a 256 -c SHA256SUMS.txt`。GitHub 自动生成的 Source code 压缩包只有源码，不含模型。
 >
 > 应用使用本地签名，未经 Apple 公证。如果 macOS 提示无法验证开发者，请先核对下载来源和校验值，再前往「系统设置 → 隐私与安全性」查看该应用的打开选项。
 
@@ -56,29 +56,6 @@ VoxCPM2-Launcher 是一款在 Mac 上离线运行的语音合成工具。把稿�
 - **保存音频**：按 **⌘S** 导出当前版本的 48 kHz 单声道 WAV。没保存的音频只在内存里，退出后无法找回。
 - **保存声线**：勾选「保存声线档案」才能下次直接使用。档案保存在 `~/Library/Application Support/local.voxcpm2.studio/Voices/`，包含可反映原声的特征、首选原文和可选的 LoRA 权重。请只使用本人或已获授权的声音。
 
-## 在终端朗读
-
-从 v1.1.0 起，命令行工具已经放进应用里。把 VoxCPM2 拖到「应用程序」后，在终端运行下面这行，就能在当前窗口使用 `voxcpm2`。想让新窗口也能用，可以把这行加到 `~/.zshrc`。
-
-```bash
-export PATH="/Applications/VoxCPM2.app/Contents/MacOS:$PATH"
-```
-
-不用打开窗口。默认自动识别语言，读完就释放音频，只有加上 `--save` 才会写入 WAV 文件，此时不会播放或覆盖已有文件。
-
-```bash
-voxcpm2 "早上好，今天想听点什么？"
-voxcpm2 --list-voices
-voxcpm2 "今天天气不错。" "温柔" --standard --voice "我的声音"
-voxcpm2 --file 稿件.txt
-voxcpm2 --file 稿件.txt --style "像讲故事一样" --long --pause 0.6 --voice "我的声音" --save 旁白.wav
-printf 'Hello, world.' | voxcpm2 --file -
-```
-
-语气可以省略，也可以写在正文后或用 `--style` 指定。默认使用模型自然语气和标准质量。质量档位与界面一致：`--fast` 快速、`--standard` 标准、`--high` 高质量（也支持 `-high`）、`--extreme` 极致、`--long` 长文本。每次只选一档。`--pause` 设置换行时额外停顿的秒数（0–2，默认 0.4）。
-
-把「我的声音」换成列表里的名称。重名时可以用第二列的 UUID。命令行只能读取在应用里保存过的声线。文本文件请用 UTF-8 编码。
-
 ## 从源码构建
 
 界面用 SwiftUI 编写，语音合成和训练在本机的 Python 子进程里运行。`src/macOS/Learn.swift` 是学习窗口，`src/audio/render.py` 负责合成，`src/audio/processing.py` 负责转录和对齐，`src/audio/adapter.py` 是个人 LoRA 的实现。
@@ -92,8 +69,6 @@ python3 build.py --test    # 用内置样音测试，不读写个人声线库
 python3 build.py           # 生成当前目录下的 VoxCPM2.app
 python3 scripts/package.py         # 可选：在新建的 dist 目录生成分卷和校验文件
 ```
-
-如果编译器提示找不到 `SwiftUIMacros`，且本机装有 macOS 26.5 SDK，可以运行 `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk python3 build.py`。
 
 想单独检查语音合成或训练流程，可以在项目根目录运行 `python3 tests/voice.py VoxCPM2.app` 或 `python3 tests/training.py asr train`。
 

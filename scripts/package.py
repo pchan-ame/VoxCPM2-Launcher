@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory(dir=root,prefix='.pack-') as temp:
     shutil.copyfile(root/'LICENSE',folder/'LICENSE')
     shutil.copyfile(root/'licenses'/'NOTICES.md',folder/'NOTICES.md')
     dmg=Path(temp)/'full.dmg'
-    run('hdiutil','create','-quiet','-fs','HFS+','-volname','VoxCPM2-Launcher','-srcfolder',folder,'-format','ULFO',dmg)
+    run('hdiutil','create','-quiet','-fs','HFS+','-volname','VoxCPM Launcher','-srcfolder',folder,'-format','ULFO',dmg)
     run('hdiutil','segment','-quiet','-o',out/'VoxCPM2-Launcher-arm64.dmg','-segmentSize','1800m',dmg)
 files=sorted(out.glob('*.dmg*'))
 assert files and all(0<f.stat().st_size<2**31 for f in files)

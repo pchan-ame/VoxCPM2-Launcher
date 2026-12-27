@@ -51,8 +51,8 @@ final class Studio: ObservableObject {
     @Published var voices=Voice.load()
     @Published var current:Voice?
     @Published var style=""
-    @Published var steps=SpeechQuality.standard.steps
-    @Published var cfg=SpeechQuality.standard.cfg
+    @Published var steps=10
+    @Published var cfg=2.0
     @Published var count=1
     @Published var strength=1.0
     var variants:[Recording] {
@@ -131,7 +131,10 @@ final class Studio: ObservableObject {
         let settings:[String:Any]=["text":input,"pause":pause,"style":style,"steps":steps,"cfg":cfg,"variants":total,"strength":strength]
         launch({
             var job=settings
-            voice?.apply(to: &job)
+            if let v=voice {
+                job["features"]=v.features.base64EncodedString();job["transcript"]=v.transcript
+                job["prompt"]=v.prompt?.base64EncodedString();job["adapter"]=v.adapter?.base64EncodedString()
+            }
             return job
         }) { data in
             var pos=0,items=[Recording]()

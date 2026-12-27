@@ -24,12 +24,11 @@ shutil.copyfile(base/'licenses'/'NOTICES.md',res/'NOTICES.md')
 debug='--test' in sys.argv or '--preview' in sys.argv
 with (contents/'Info.plist').open('wb') as file:
     plistlib.dump(dict(CFBundleName='VoxCPM2',CFBundleDisplayName='VoxCPM2',CFBundleExecutable=exe.name,
-        CFBundleIdentifier='local.voxcpm2.studio'+('.test' if debug else ''),CFBundleShortVersionString='1.1.0',CFBundleVersion='3',CFBundlePackageType='APPL',
+        CFBundleIdentifier='local.voxcpm2.studio'+('.test' if debug else ''),CFBundleShortVersionString='2.0',CFBundleVersion='2',CFBundlePackageType='APPL',
         CFBundleIconFile='Icon.icns',NSHighResolutionCapable=True,NSPrincipalClass='NSApplication',
         NSMicrophoneUsageDescription='录制你的声音，用于在本机学习声线和合成语音。',
         CFBundleDevelopmentRegion='zh_CN',CFBundleLocalizations=['zh-Hans'],LSMinimumSystemVersion='14.0'),file)
 flags=['-D','DEBUG'] if debug else ['-O']
 run('swiftc','-target','arm64-apple-macos14.0',*flags,*(base/'src/macOS').glob('*.swift'),'-o',exe)
-run('swiftc','-O','-target','arm64-apple-macos14.0',base/'src/macOS/VoiceProfile.swift',base/'src/macOS/SpeechQuality.swift',base/'src/cli/main.swift','-o',exe.parent/'voxcpm2')
 run('codesign','--force','-s','-',app)
 if debug:run(exe,sys.argv[1])
