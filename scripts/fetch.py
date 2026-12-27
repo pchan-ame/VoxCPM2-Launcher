@@ -1,12 +1,12 @@
 from pathlib import Path
 import subprocess as sp,json,hashlib,concurrent.futures
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[1]
 import sys
 model=sys.argv[1] if len(sys.argv)>1 else 'VoxCPM2-bf16'
 repo='mlx-community/'+model
 out=root/'VoxCPM2.app/Contents/Resources'/model
 out.mkdir(parents=True,exist_ok=True)
-manifest=root/('model-files.json' if model=='VoxCPM2-bf16' else model+'.json')
+manifest=root/'models'/(model+'.json')
 if not manifest.exists():
     resp=sp.check_output(['curl','-fsSL','--retry','3','https://modelscope.cn/api/v1/models/'+repo+'/repo/files?Recursive=true'])
     files=json.loads(resp)['Data']['Files']

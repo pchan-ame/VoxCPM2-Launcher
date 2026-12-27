@@ -14,7 +14,7 @@ if not (res/'runtime').exists():
     run('cp','-R',resources/'runtime',res/'runtime')
 for model in ('VoxCPM2-bf16','Qwen3-ASR-0.6B-bf16','Qwen3-ForcedAligner-0.6B-bf16'):
     if not (res/model).exists() and (resources/model).is_dir():run('cp','-R',resources/model,res/model)
-    run(sys.executable,'fetch.py',model)
+    run(sys.executable,'scripts/fetch.py',model)
 if not (res/'Icon.icns').exists():
     run('swift','Icon.swift');run('iconutil','-c','icns','Icon.iconset','-o',res/'Icon.icns')
 for f in (base/'src').glob('*.py'):shutil.copyfile(f,res/f.name)
