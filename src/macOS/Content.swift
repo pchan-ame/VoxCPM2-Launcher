@@ -2,6 +2,12 @@ import SwiftUI
 
 struct Content:View {
     @ObservedObject var s:Studio
+    #if DEBUG
+    @State private var chatting=CommandLine.arguments.contains("--dialogue")
+    #else
+    @State private var chatting=false
+    #endif
+    @StateObject private var talk = Conversation()
     @State private var quality=false
     @State private var history=false
     let presets = SpeechQuality.presets
@@ -13,13 +19,20 @@ struct Content:View {
     var body:some View {
         VStack(spacing:18) {
             header.padding(.bottom,5)
-            HStack(spacing:18) { editor; options.frame(width:304) }
-            player
-            footer
+            if chatting {
+                DialogueView(t:talk,s:s)
+            } else {
+                HStack(spacing:18) { editor; options.frame(width:304) }
+                player
+                footer
+            }
         }.padding(.horizontal,28).padding(.top,38).padding(.bottom,21)
         .frame(minWidth:830,minHeight:646)
         .background(LinearGradient(colors:[Color(red:0.882,green:0.968,blue:0.951),Color(red:0.959,green:0.977,blue:0.974),Color(red:0.902,green:0.95,blue:0.97)],startPoint:.topLeading,endPoint:.bottomTrailing).ignoresSafeArea())
         .foregroundStyle(ink).tint(accent).buttonStyle(Press()).preferredColorScheme(.light)
+        .onDisappear { talk.stop(); talk.saveOptions() }
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.willTerminateNotification)) { _ in talk.stop() }
+        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for:NSWorkspace.willSleepNotification)) { _ in talk.stop() }
         .sheet(isPresented:$s.creating) { Learn(s:s) }
         .alert("移除声线？",isPresented:Binding(get:{deleting != nil},set:{if !$0 {deleting=nil}}),presenting:deleting) {v in
             Button("取消",role:.cancel){};Button("移除",role:.destructive){s.remove(v)}
@@ -33,9 +46,26 @@ struct Content:View {
             Mark()
             VStack(alignment:.leading,spacing:3) {
                 Text("VoxCPM2").font(.system(size:23,weight:.bold,design:.rounded))
-                Text("个性化语音合成").font(.system(size:12,weight:.medium)).foregroundStyle(muted)
+                Text(chatting ? "个性化语音对话":"个性化语音合成").font(.system(size:12,weight:.medium)).foregroundStyle(muted)
             }
             Spacer()
+            HStack(spacing:3) {
+                ForEach([false,true],id:\.self) { chat in
+                    Button {
+                        if chat != chatting {
+                            s.stop(); if !chat { talk.leave() }; chatting=chat
+                        }
+                    } label: {
+                        Label(chat ? "语音对话":"语音合成",systemImage:chat ? "bubble.left.and.bubble.right":"waveform")
+                            .foregroundStyle(chatting == chat ? .white:muted).padding(.horizontal,12).frame(height:32)
+                            .background { if chatting == chat { Capsule().fill(iris) } }
+                    }.disabled(s.busy)
+                }
+            }.padding(3).background(.white.opacity(0.87),in:Capsule())
+            Spacer()
+            if chatting {
+                Label(talk.installed ? "本地识别就绪":"内置识别模型缺失",systemImage:"waveform.badge.mic").foregroundStyle(muted)
+            } else {
             HStack(spacing:7) {
                 Circle().fill(s.busy ? accent : (s.ready ? Color(red:0.1,green:0.71,blue:0.52) : .red)).frame(width:7,height:7)
                 Text(s.busy ? "运行中" : (s.ready ? "本地就绪" : "资源缺失"))
@@ -44,6 +74,7 @@ struct Content:View {
                 .popover(isPresented:$history,arrowEdge:.bottom) { historyView }
             Button {logs.toggle()} label:{Image(systemName:"terminal").frame(width:34,height:34).background(.white.opacity(0.87),in:Circle())}.help("运行日志")
                 .popover(isPresented:$logs,arrowEdge:.bottom) { logView }
+            }
         }.font(.system(size:13,weight:.medium))
     }
     var editor:some View {

@@ -33,6 +33,7 @@ func check(_ studio:Studio) {
         }
     }
     guard studio.text.isEmpty, studio.current==nil else {exit(8)}
+    if CommandLine.arguments.contains("--dialogue") { snap("DialoguePreview"); if let sheet = view.window?.attachedSheet?.contentView {snap("DialogueSettings",sheet)};exit(0) }
     snap("Preview")
     if !CommandLine.arguments.contains("--test") {
         studio.creating=true

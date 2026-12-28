@@ -12,3 +12,10 @@ VoxCPM2-Launcher 是独立的 macOS 图形界面，与下列模型和工具的�
 - Qwen Team · [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) / [ASR](https://huggingface.co/mlx-community/Qwen3-ASR-0.6B-bf16) / [ForcedAligner](https://huggingface.co/mlx-community/Qwen3-ForcedAligner-0.6B-bf16)
 
 应用内置 Python、MLX、MLX Audio 等运行组件。随附许可和版权说明位于 VoxCPM2.app/Contents/Resources/runtime/lib/python3.15/LICENSE.txt 和 site-packages 下各软件包及其 dist-info 目录中。各组件遵循各自的许可。
+
+## 语音对话
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) · SherpaONNX.txt
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) · ONNXRuntime.txt
+- [Silero VAD](https://github.com/snakers4/silero-vad) · SileroVAD.txt
+- [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) 随应用内置，模型来源和说明见 Contents/Resources/SenseVoiceSmall 目录中的 LICENSE、README.md。

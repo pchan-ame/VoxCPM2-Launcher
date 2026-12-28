@@ -18,6 +18,8 @@ run('codesign', '--verify', '--strict', app)
 if plistlib.loads((contents / 'Info.plist').read_bytes())['CFBundleShortVersionString'] != version:
     raise SystemExit('请先运行 python3 build.py 构建当前版本')
 from shared_files import fingerprint
+from dialogue import verify_sense
+verify_sense(contents / "Resources/SenseVoiceSmall")
 if fingerprint(contents, base['shared']) != base['sha256']:
     raise SystemExit('模型或运行时与完整包不匹配，不能生成累积更新包')
 
@@ -43,8 +45,8 @@ with tempfile.TemporaryDirectory(dir=root, prefix='.pack-') as tmp:
     run('codesign', '--verify', '--strict', updater)
     temp = Path(tmp) / 'update.zip'
     run('ditto', '-c', '-k', '--keepParent', updater, temp)
-    if temp.stat().st_size > 50_000_000:
-        raise SystemExit('更新包异常大，请检查是否包含模型')
+    if temp.stat().st_size > 240_000_000:
+        raise SystemExit('更新包异常大，请检查是否误打包了完整包资源')
     temp.replace(archive)
 checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
 archive.with_suffix('.zip.sha256').write_text(f'{checksum}  {archive.name}\n')

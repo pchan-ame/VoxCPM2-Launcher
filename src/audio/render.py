@@ -110,6 +110,22 @@ def profile(model,job):
         result.update(adapter=b64(weights),initial=initial,best=best,used=len(rows))
     return encoded(result)
 
+def conversation(job, response):
+    # One model and one voice per session. stdout carries only framed PCM WAVs.
+    from mlx_audio.tts.utils import load_model
+    model = load_model(str(model_dir))
+    if job.get('adapter'):
+        adapter.apply(model, base64.b64decode(job['adapter']), 1.0)
+    for line in sys.stdin.buffer:
+        job['text'] = json.loads(line)
+        audio = synth(model, job)
+        response.write(len(audio).to_bytes(8, 'little'))
+        response.write(audio)
+        response.flush()
+        del audio
+        mx.clear_cache()
+
+
 def run(job):
     if job.get('task')=='analyze':return encoded(processing.analyze(job,say))
     from mlx_audio.tts.utils import load_model
@@ -131,12 +147,14 @@ if __name__=='__main__':
     with os.fdopen(os.dup(1),'wb') as response:
         os.dup2(2,1)
         try:
-            job=json.load(sys.stdin)
+            live = '--conversation' in sys.argv
+            job=json.loads(sys.stdin.buffer.readline()) if live else json.load(sys.stdin)
             say('>> 正在加载本地模型')
             import numpy as np
             import mlx.core as mx
             sys.path.insert(0,str(model_dir.parent))
             import processing,adapter
-            response.write(run(job))
+            if live: conversation(job, response)
+            else: response.write(run(job))
         except Exception as e:
             say('ERROR: '+str(e));raise

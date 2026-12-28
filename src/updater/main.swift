@@ -40,7 +40,10 @@ func update(_ app: URL) throws {
     guard current.split(separator: ".").first == base.split(separator: ".").first else {
         throw Failure("这个更新包只适用于 \(base) 所属的大版本，请下载对应的完整安装包。")
     }
-    guard current.compare(target, options: .numeric) == .orderedAscending else {
+    // The local 1.2.0 preview stored SenseVoice outside the application.
+    let model = "Contents/Resources/SenseVoiceSmall/model.int8.onnx"
+    let preview = current == "1.2.0" && target == current && !fm.fileExists(atPath:app.appendingPathComponent(model).path) && fm.fileExists(atPath:payload.appendingPathComponent(model).path)
+    guard preview || current.compare(target, options: .numeric) == .orderedAscending else {
         throw Failure("已安装 \(current)，无需更新到 \(target)。")
     }
     let parent = app.deletingLastPathComponent()

@@ -28,6 +28,10 @@ with tempfile.TemporaryDirectory() as folder:
     run('codesign', '--verify', '--strict', app)
     version = plistlib.loads((app / 'Contents/Info.plist').read_bytes())['CFBundleShortVersionString']
     assert version == (Path(__file__).resolve().parents[1] / 'VERSION').read_text().strip()
+    from sys import path
+    path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from scripts.dialogue import verify_sense
+    verify_sense(app / "Contents/Resources/SenseVoiceSmall")
     print(version, run(tool, '--test-copy', root, ok=False))
     audio = root / 'test.wav'
     run(app / 'Contents/MacOS/voxcpm2', '今天天气不错。', '温柔', '--standard', '--save', audio)
