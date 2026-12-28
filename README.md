@@ -148,4 +148,6 @@ VoxCPM2-Launcher 的原创代码采用 [Apache License 2.0](LICENSE)（包括 v1
 
 ## 致谢
 
-感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。
+感谢 [OpenBMB / VoxCPM](https://github.com/OpenBMB/VoxCPM)、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 和 [mlx-community](https://huggingface.co/mlx-community)。
+
+也感谢 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 和 [SenseVoice](https://github.com/FunAudioLLM/SenseVoice)。学习声线时，如果你没填录音原文，Qwen3-ASR 会自动转写；语音对话时，负责转写麦克风输入的是 SenseVoiceSmall。
